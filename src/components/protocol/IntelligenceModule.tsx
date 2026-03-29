@@ -19,21 +19,25 @@ interface Study {
   icon: React.ElementType
   content: string[]
   technicalTerms: string[]
+  buttonText: string
 }
 
 const STUDIES: Study[] = [
   {
-    id: 'vagus',
-    title: 'O Nervo Vago: O Freio Biológico',
-    subtitle: 'MECANISMOS DE AUTORREGULAÇÃO',
-    icon: Dna,
-    technicalTerms: ['TÔNUS VAGAL', 'SISTEMA PARASSIMPÁTICO', 'FREIO BIOLÓGICO'],
+    id: 'amygdala',
+    title: 'O Sequestro da Amígdala: Por que o corpo trava?',
+    subtitle: 'MECANISMOS DE PERDA DE CONTROLE',
+    icon: Brain,
+    buttonText: 'ENTENDI O MECANISMO',
+    technicalTerms: ['AMÍGDALA', 'CÓRTEX PRÉ-FRONTAL', 'ADRENALINA', 'CORTISOL', 'INVASÃO BIOLÓGICA', 'RESPIRAÇÃO QUADRADA', 'RESET QUÍMICO'],
     content: [
-      'O Nervo Vago é a via expressa de comunicação entre o cérebro e os órgãos internos.',
-      'Ele atua como o principal componente do SISTEMA PARASSIMPÁTICO, responsável pelo descanso e digestão.',
-      'Aumentar o TÔNUS VAGAL permite que você saia do modo de "luta ou fuga" instantaneamente.',
-      'A respiração guiada de 90s é a ferramenta mais rápida para ativar este FREIO BIOLÓGICO.',
-      'Domine o vago e você dominará a ansiedade de performance.'
+      'A AMÍGDALA é o centro de alarme do seu cérebro. Quando você sente pressão ou medo de falhar, ela interpreta isso como uma ameaça mortal e assume o comando total.',
+      'O SEQUESTRO: A Amígdala desativa o seu CÓRTEX PRÉ-FRONTAL, a parte racional e de controle da sua biologia.',
+      'REAÇÃO EM CADEIA: O corpo libera uma descarga massiva de ADRENALINA e CORTISOL instantaneamente.',
+      'FUGA DE SANGUE: O sangue é direcionado para os grandes músculos para você "fugir", deixando a região pélvica sem a irrigação necessária para a performance.',
+      'O PROTOCOLO DE 90 SEGUNDOS: Não é apenas "calma mental", é uma verdadeira INVASÃO BIOLÓGICA no sistema.',
+      'RESPIRAÇÃO QUADRADA: Força o batimento cardíaco a reduzir, enviando um sinal mecânico para a Amígdala de que o perigo passou.',
+      'RESET QUÍMICO: Ao retomar o controle da respiração, você força o CÓRTEX a "ligar" novamente, retomando o comando do fluxo sanguíneo.'
     ]
   },
   {
@@ -41,6 +45,7 @@ const STUDIES: Study[] = [
     title: 'Mecânica do Fluxo: Pressão e Controle',
     subtitle: 'DINÂMICA DE PERFORMANCE EXTREMA',
     icon: Atom,
+    buttonText: 'ABSORVER TÉCNICA',
     technicalTerms: ['ESTADO DE FLUXO', 'PRESSÃO INTRA-PÉLVICA', 'FOCO LASER'],
     content: [
       'O ESTADO DE FLUXO ocorre quando a consciência se funde com a ação.',
@@ -55,6 +60,7 @@ const STUDIES: Study[] = [
     title: 'Bioquímica do Sucesso: Dopamina vs. Performance',
     subtitle: 'GESTÃO DE NEUROTRANSMISSORES',
     icon: Zap,
+    buttonText: 'DOMINAR BIOQUÍMICA',
     technicalTerms: ['SISTEMA DE RECOMPENSA', 'PICO DOPAMINÉRGICO', 'HOMEOSTASE'],
     content: [
       'A dopamina é o combustível da motivação, mas o excesso gera ansiedade e perda de controle.',
@@ -68,6 +74,7 @@ const STUDIES: Study[] = [
 
 export function IntelligenceModule() {
   const [readStudies, setReadStudies] = useState<string[]>([])
+  const [openStudyId, setOpenStudyId] = useState<string | null>(null)
 
   useEffect(() => {
     const saved = localStorage.getItem('ma-protocol-read-studies')
@@ -80,6 +87,7 @@ export function IntelligenceModule() {
     const newRead = [...new Set([...readStudies, id])]
     setReadStudies(newRead)
     localStorage.setItem('ma-protocol-read-studies', JSON.stringify(newRead))
+    setOpenStudyId(null) // Close dialog on mark as read
   }
 
   return (
@@ -101,7 +109,7 @@ export function IntelligenceModule() {
             const isRead = readStudies.includes(study.id)
             
             return (
-              <Dialog key={study.id}>
+              <Dialog key={study.id} open={openStudyId === study.id} onOpenChange={(open) => setOpenStudyId(open ? study.id : null)}>
                 <DialogTrigger asChild>
                   <button className={cn(
                     "group relative flex items-center justify-between p-5 bg-white/5 border transition-all duration-500 hover:bg-white/10 overflow-hidden",
@@ -160,8 +168,8 @@ export function IntelligenceModule() {
                             <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-protocol-purple/50 flex-shrink-0" />
                             <p className="text-white/70 text-sm leading-relaxed tracking-wide">
                               {paragraph.split(' ').map((word, wIdx) => {
-                                const upperWord = word.toUpperCase().replace(/[,.:]/g, '')
-                                if (study.technicalTerms.some(term => term.includes(upperWord))) {
+                                const cleanWord = word.toUpperCase().replace(/[,.:()]/g, '')
+                                if (study.technicalTerms.some(term => cleanWord.includes(term))) {
                                   return <span key={wIdx} className="text-protocol-purple font-bold glow-purple">{word} </span>
                                 }
                                 return word + ' '
@@ -173,7 +181,11 @@ export function IntelligenceModule() {
 
                       <div className="p-4 bg-protocol-purple/5 border-l-2 border-protocol-purple animate-in fade-in duration-1000">
                         <p className="text-[9px] text-protocol-purple font-bold tracking-[0.2em] uppercase mb-1">Nota do Biohacker</p>
-                        <p className="text-[11px] text-white/50 italic">Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais.</p>
+                        <p className="text-[11px] text-white/50 italic">
+                          {study.id === 'amygdala' 
+                            ? "Regra de Ouro: Se você não controla sua respiração, você não controla seu corpo. Se não controla seu corpo, você perde o poder." 
+                            : "Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais."}
+                        </p>
                       </div>
                     </div>
                   </ScrollArea>
@@ -196,7 +208,7 @@ export function IntelligenceModule() {
                       ) : (
                         <>
                           <BookOpen size={14} />
-                          MARCAR COMO ESTUDADO
+                          {study.buttonText}
                         </>
                       )}
                     </button>
