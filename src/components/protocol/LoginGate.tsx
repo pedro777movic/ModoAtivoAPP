@@ -62,7 +62,7 @@ export function LoginGate({ onLogin }: LoginGateProps) {
           
           <div className="space-y-1">
             <h1 className="text-xl font-bold tracking-[0.4em] text-protocol-blue uppercase glow-blue">
-              PROTOCOLO 90
+              MODO ATIVO
             </h1>
             <p className="text-[9px] text-muted-foreground tracking-[0.5em] uppercase font-medium">
               Acesso à Bio-Interface
