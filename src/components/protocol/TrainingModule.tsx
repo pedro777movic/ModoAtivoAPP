@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect, useCallback } from 'react'
-import { Info, CheckCircle2, Play, Square, ShieldCheck } from 'lucide-react'
+import { Info, CheckCircle2, Play, Square } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -96,8 +96,9 @@ export function TrainingModule() {
 
           <Dialog>
             <DialogTrigger asChild>
-              <button className="p-2 rounded-full bg-white/5 border border-white/10 hover:border-protocol-blue transition-colors group">
-                <Info size={14} className="text-white/40 group-hover:text-protocol-blue transition-colors" />
+              <button className="flex items-center gap-2 px-3 py-1.5 rounded-full bg-protocol-blue/10 border border-protocol-blue/30 hover:bg-protocol-blue/20 hover:border-protocol-blue transition-all group animate-pulse-subtle">
+                <Info size={12} className="text-protocol-blue" />
+                <span className="text-[9px] font-bold tracking-[0.2em] text-protocol-blue uppercase">COMO FAZER?</span>
               </button>
             </DialogTrigger>
             <DialogContent className="bg-black border-protocol-blue/30 text-white max-w-[90vw] sm:max-w-md rounded-none">
