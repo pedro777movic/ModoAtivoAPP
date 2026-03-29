@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from 'react'
-import { Brain, Dna, Atom, Zap, CheckCircle2, ChevronRight, BookOpen } from 'lucide-react'
+import { Brain, Dna, Atom, Zap, CheckCircle2, ChevronRight, BookOpen, Settings } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -42,17 +42,21 @@ const STUDIES: Study[] = [
   },
   {
     id: 'flow',
-    title: 'Mecânica do Fluxo: Pressão e Controle',
-    subtitle: 'DINÂMICA DE PERFORMANCE EXTREMA',
-    icon: Atom,
-    buttonText: 'ABSORVER TÉCNICA',
-    technicalTerms: ['ESTADO DE FLUXO', 'PRESSÃO INTRA-PÉLVICA', 'FOCO LASER'],
+    title: 'Mecânica do Fluxo: A Válvula de Retenção',
+    subtitle: 'ENGENHARIA HIDRÁULICA DO CONTROLE',
+    icon: Settings,
+    buttonText: 'DOMINAR TÉCNICA',
+    technicalTerms: ['VÁLVULA', 'RETENÇÃO', 'PRESSÃO', 'MÚSCULO PC', 'VALSALVA', 'HIDRÁULICA', 'ERRO COMUM'],
     content: [
-      'O ESTADO DE FLUXO ocorre quando a consciência se funde com a ação.',
-      'No biohacking de elite, o controle da PRESSÃO INTRA-PÉLVICA é a chave para a resistência física.',
-      'Ao treinar o músculo PC, você cria uma barreira física contra reflexos involuntários.',
-      'O FOCO LASER é alcançado através da sincronia entre ritmo respiratório e contração muscular.',
-      'A performance não é sorte, é mecânica pura aplicada à biologia.'
+      'O CONCEITO: VÁLVULA DE RETENÇÃO. Para manter a performance, seu corpo precisa de duas coisas: Entrada de sangue e Retenção de saída.',
+      'O problema da maioria dos homens não é a falta de fluxo, mas sim a "fuga" prematura do sangue por falta de pressão mecânica.',
+      'A LEI DE PRESSÃO: No enchimento, as artérias se dilatam. A Trava ocorre quando o MÚSCULO PC atua como uma braçadeira física em torno das veias de saída.',
+      'O Ciclo: Se o MÚSCULO PC está fraco ou fadigado pela ansiedade, a VÁLVULA vaza. O resultado é a perda imediata de rigidez.',
+      'ERRO COMUM: PRESSÃO ABDOMINAL. Muitos homens, ao tentar segurar o controle, prendem a respiração e contraem o abdômen (manobra de VALSALVA).',
+      'Isso aumenta a pressão intrabdominal, que ironicamente empurra o sangue para fora da região pélvica.',
+      'A Correção: Você deve manter o abdômen relaxado e a respiração fluida, isolando apenas a contração na base.',
+      'A PRÁTICA DE ELITE: O treino que você faz no Pilar 2 deste app não é para hipertrofia, é para tônus de retenção.',
+      'Controle não é força bruta, é precisão HIDRÁULICA. Aprenda a isolar o freio e você dominará o motor.'
     ]
   },
   {
@@ -169,6 +173,12 @@ export function IntelligenceModule() {
                             <p className="text-white/70 text-sm leading-relaxed tracking-wide">
                               {paragraph.split(' ').map((word, wIdx) => {
                                 const cleanWord = word.toUpperCase().replace(/[,.:()]/g, '')
+                                
+                                // Red highlight for Erro Comum and Valsalva
+                                if (cleanWord.includes('ERRO') || cleanWord.includes('VALSALVA')) {
+                                  return <span key={wIdx} className="text-red-500 font-bold shadow-[0_0_10px_rgba(239,68,68,0.5)]">{word} </span>
+                                }
+
                                 if (study.technicalTerms.some(term => cleanWord.includes(term))) {
                                   return <span key={wIdx} className="text-protocol-purple font-bold glow-purple">{word} </span>
                                 }
@@ -182,9 +192,11 @@ export function IntelligenceModule() {
                       <div className="p-4 bg-protocol-purple/5 border-l-2 border-protocol-purple animate-in fade-in duration-1000">
                         <p className="text-[9px] text-protocol-purple font-bold tracking-[0.2em] uppercase mb-1">Nota do Biohacker</p>
                         <p className="text-[11px] text-white/50 italic">
-                          {study.id === 'amygdala' 
-                            ? "Regra de Ouro: Se você não controla sua respiração, você não controla seu corpo. Se não controla seu corpo, você perde o poder." 
-                            : "Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais."}
+                          {study.id === 'flow' 
+                            ? "Controle não é força bruta, é precisão hidráulica. Aprenda a isolar o freio e você dominará o motor."
+                            : study.id === 'amygdala' 
+                              ? "Regra de Ouro: Se você não controla sua respiração, você não controla seu corpo. Se não controla seu corpo, você perde o poder." 
+                              : "Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais."}
                         </p>
                       </div>
                     </div>
