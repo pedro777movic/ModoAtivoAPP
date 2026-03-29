@@ -21,38 +21,49 @@ export function LoginGate({ onLogin }: LoginGateProps) {
   }
 
   return (
-    <div className="protocol-view w-full max-w-md mx-auto animate-in fade-in duration-700">
-      <div className="w-full space-y-8">
-        <div className="text-center space-y-2">
-          <h1 className="text-2xl font-bold tracking-[0.2em] text-protocol-blue uppercase font-headline">
-            Protocolo 90
-          </h1>
-          <p className="text-xs text-muted-foreground tracking-widest uppercase">
-            Sistema de Prontidão Mental
-          </p>
+    <div className="protocol-view w-full max-w-md mx-auto animate-in fade-in slide-in-from-bottom-4 duration-1000">
+      <div className="w-full space-y-12">
+        <div className="flex flex-col items-center text-center space-y-6">
+          {/* Bio-Interface Logo */}
+          <div className="relative w-16 h-16 flex items-center justify-center">
+            <div className="absolute inset-0 border-2 border-protocol-blue rounded-full animate-pulse opacity-20" />
+            <div className="absolute inset-2 border border-protocol-blue/40 rounded-full" />
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" className="text-protocol-blue">
+              <path d="M13 2L3 14H12L11 22L21 10H12L13 2Z" fill="currentColor" fillOpacity="0.8" />
+            </svg>
+          </div>
+          
+          <div className="space-y-1">
+            <h1 className="text-xl font-bold tracking-[0.4em] text-protocol-blue uppercase glow-blue">
+              PROTOCOLO 90
+            </h1>
+            <p className="text-[9px] text-muted-foreground tracking-[0.5em] uppercase font-medium">
+              Acesso à Bio-Interface
+            </p>
+          </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="space-y-6">
-          <div className="space-y-4">
-            <div className="space-y-2">
-              <Label htmlFor="email" className="text-[10px] uppercase tracking-widest text-muted-foreground ml-1">E-mail</Label>
+        <form onSubmit={handleSubmit} className="space-y-10">
+          <div className="space-y-8">
+            <div className="space-y-1">
+              <Label htmlFor="email" className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground ml-0">Identificação (E-mail)</Label>
               <Input 
                 id="email" 
                 type="email" 
-                placeholder="NOME@DOMINIO.COM" 
-                className="bg-transparent border-border focus:border-protocol-blue transition-all uppercase text-xs"
+                placeholder="USUARIO@PROTOCOLO.NET" 
+                className="input-minimal"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 required
               />
             </div>
-            <div className="space-y-2">
-              <Label htmlFor="password" dir="auto" className="text-[10px] uppercase tracking-widest text-muted-foreground ml-1">Senha</Label>
+            <div className="space-y-1">
+              <Label htmlFor="password" dir="auto" className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground ml-0">Código de Acesso</Label>
               <Input 
                 id="password" 
                 type="password" 
                 placeholder="••••••••" 
-                className="bg-transparent border-border focus:border-protocol-blue transition-all text-xs"
+                className="input-minimal"
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
                 required
@@ -63,14 +74,18 @@ export function LoginGate({ onLogin }: LoginGateProps) {
           <Button 
             type="submit" 
             variant="outline"
-            className="w-full border-border hover:border-protocol-blue hover:text-protocol-blue transition-all py-6 text-xs tracking-[0.3em] font-medium"
+            className="w-full border-white/10 hover:border-protocol-blue hover:text-protocol-blue transition-all py-7 text-[10px] tracking-[0.4em] font-bold animate-pulse-subtle bg-transparent"
           >
-            ACESSAR PROTOCOLO
+            INICIAR SEQUÊNCIA
           </Button>
         </form>
 
-        <div className="pt-12 flex justify-center opacity-20">
-          <div className="w-8 h-px bg-white" />
+        <div className="flex justify-center pt-8">
+          <div className="flex gap-1.5">
+            <div className="w-1 h-1 bg-protocol-blue rounded-full animate-bounce" />
+            <div className="w-1 h-1 bg-protocol-blue/60 rounded-full animate-bounce [animation-delay:0.2s]" />
+            <div className="w-1 h-1 bg-protocol-blue/30 rounded-full animate-bounce [animation-delay:0.4s]" />
+          </div>
         </div>
       </div>
     </div>

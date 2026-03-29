@@ -23,7 +23,7 @@
     --border: 0 0% 13%;
     --input: 0 0% 13%;
     --ring: 198 100% 65%;
-    --radius: 0.25rem;
+    --radius: 0rem;
   }
 }
 
@@ -32,13 +32,21 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground overflow-x-hidden;
+    @apply bg-background text-foreground overflow-x-hidden antialiased;
     -webkit-tap-highlight-color: transparent;
   }
 }
 
-.neon-line {
-  box-shadow: 0 0 10px currentColor;
+@layer utilities {
+  .glow-blue {
+    text-shadow: 0 0 10px rgba(77, 206, 255, 0.5), 0 0 20px rgba(77, 206, 255, 0.2);
+  }
+  .glow-purple {
+    text-shadow: 0 0 10px rgba(199, 102, 255, 0.5), 0 0 20px rgba(199, 102, 255, 0.2);
+  }
+  .glow-green {
+    text-shadow: 0 0 10px rgba(51, 204, 51, 0.5), 0 0 20px rgba(51, 204, 51, 0.2);
+  }
 }
 
 .protocol-view {
@@ -50,4 +58,38 @@
   padding: 2rem;
   padding-bottom: calc(2rem + env(safe-area-inset-bottom));
   padding-top: calc(2rem + env(safe-area-inset-top));
+}
+
+/* Pacer Breathing Animation */
+@keyframes breathing {
+  0%, 100% {
+    transform: scale(0.8);
+    opacity: 0.3;
+    border-width: 1px;
+  }
+  50% {
+    transform: scale(1.2);
+    opacity: 1;
+    border-width: 3px;
+    box-shadow: 0 0 40px currentColor;
+  }
+}
+
+.animate-breathing {
+  animation: breathing 4s ease-in-out infinite;
+}
+
+/* Minimalist Input */
+.input-minimal {
+  @apply bg-transparent border-0 border-b border-white/20 rounded-none px-0 py-2 focus-visible:ring-0 focus:border-protocol-blue transition-all uppercase text-xs tracking-widest;
+}
+
+/* Pulse Button */
+@keyframes pulse-subtle {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.02); opacity: 0.9; }
+}
+
+.animate-pulse-subtle {
+  animation: pulse-subtle 3s infinite ease-in-out;
 }
