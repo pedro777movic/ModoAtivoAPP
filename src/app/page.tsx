@@ -1,11 +1,14 @@
+
 "use client"
 
 import React, { useState } from 'react'
 import { LoginGate } from '@/components/protocol/LoginGate'
 import { ActivationHub } from '@/components/protocol/ActivationHub'
 import { TimerModule } from '@/components/protocol/TimerModule'
+import { TrainingModule } from '@/components/protocol/TrainingModule'
+import { BottomNav } from '@/components/protocol/BottomNav'
 
-type AppView = 'login' | 'dashboard' | 'protocol'
+type AppView = 'login' | 'dashboard' | 'protocol' | 'training'
 
 export default function Home() {
   const [view, setView] = useState<AppView>('login')
@@ -23,24 +26,32 @@ export default function Home() {
   }
 
   return (
-    <main className="min-h-screen bg-black overflow-x-hidden selection:bg-protocol-blue selection:text-black">
-      {view === 'login' && (
+    <main className="min-h-screen bg-black overflow-x-hidden selection:bg-protocol-blue selection:text-black pb-20">
+      {view === 'login' ? (
         <LoginGate onLogin={handleLogin} />
-      )}
-      
-      {view === 'dashboard' && (
-        <ActivationHub onActivate={handleActivate} />
-      )}
-      
-      {view === 'protocol' && (
-        <TimerModule onComplete={handleProtocolComplete} />
+      ) : (
+        <>
+          {view === 'dashboard' && (
+            <ActivationHub onActivate={handleActivate} />
+          )}
+          
+          {view === 'protocol' && (
+            <TimerModule onComplete={handleProtocolComplete} />
+          )}
+
+          {view === 'training' && (
+            <TrainingModule />
+          )}
+
+          <BottomNav currentView={view} setView={setView} />
+        </>
       )}
 
-      {/* Decorative corner elements (tech aesthetic) */}
-      <div className="fixed top-4 left-4 w-4 h-4 border-t border-l border-white/10 pointer-events-none" />
-      <div className="fixed top-4 right-4 w-4 h-4 border-t border-r border-white/10 pointer-events-none" />
-      <div className="fixed bottom-4 left-4 w-4 h-4 border-b border-l border-white/10 pointer-events-none" />
-      <div className="fixed bottom-4 right-4 w-4 h-4 border-b border-r border-white/10 pointer-events-none" />
+      {/* Decorative corner elements */}
+      <div className="fixed top-4 left-4 w-4 h-4 border-t border-l border-white/10 pointer-events-none z-50" />
+      <div className="fixed top-4 right-4 w-4 h-4 border-t border-r border-white/10 pointer-events-none z-50" />
+      <div className="fixed bottom-24 left-4 w-4 h-4 border-b border-l border-white/10 pointer-events-none z-50" />
+      <div className="fixed bottom-24 right-4 w-4 h-4 border-b border-r border-white/10 pointer-events-none z-50" />
     </main>
   )
 }
