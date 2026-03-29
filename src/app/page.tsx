@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState } from 'react'
@@ -6,9 +5,10 @@ import { LoginGate } from '@/components/protocol/LoginGate'
 import { ActivationHub } from '@/components/protocol/ActivationHub'
 import { TimerModule } from '@/components/protocol/TimerModule'
 import { TrainingModule } from '@/components/protocol/TrainingModule'
+import { IntelligenceModule } from '@/components/protocol/IntelligenceModule'
 import { BottomNav } from '@/components/protocol/BottomNav'
 
-type AppView = 'login' | 'dashboard' | 'protocol' | 'training'
+type AppView = 'login' | 'dashboard' | 'protocol' | 'training' | 'intelligence'
 
 export default function Home() {
   const [view, setView] = useState<AppView>('login')
@@ -41,6 +41,10 @@ export default function Home() {
 
           {view === 'training' && (
             <TrainingModule />
+          )}
+
+          {view === 'intelligence' && (
+            <IntelligenceModule />
           )}
 
           <BottomNav currentView={view} setView={setView} />

@@ -1,8 +1,7 @@
-
 "use client"
 
 import React from 'react'
-import { Zap, Activity } from 'lucide-react'
+import { Zap, Activity, Brain } from 'lucide-react'
 import { cn } from '@/lib/utils'
 
 interface BottomNavProps {
@@ -13,7 +12,8 @@ interface BottomNavProps {
 export function BottomNav({ currentView, setView }: BottomNavProps) {
   const tabs = [
     { id: 'dashboard', label: 'PROTOCOLO', icon: Zap, color: 'text-protocol-blue' },
-    { id: 'training', label: 'TREINO', icon: Activity, color: 'text-protocol-neon' }
+    { id: 'training', label: 'TREINO', icon: Activity, color: 'text-protocol-neon' },
+    { id: 'intelligence', label: 'INTEL', icon: Brain, color: 'text-protocol-purple' }
   ]
 
   return (

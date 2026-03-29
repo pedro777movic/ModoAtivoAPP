@@ -1,0 +1,223 @@
+"use client"
+
+import React, { useState, useEffect } from 'react'
+import { Brain, Dna, Atom, Zap, CheckCircle2, ChevronRight, BookOpen } from 'lucide-react'
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+  DialogTrigger,
+} from "@/components/ui/dialog"
+import { ScrollArea } from '@/components/ui/scroll-area'
+import { cn } from '@/lib/utils'
+
+interface Study {
+  id: string
+  title: string
+  subtitle: string
+  icon: React.ElementType
+  content: string[]
+  technicalTerms: string[]
+}
+
+const STUDIES: Study[] = [
+  {
+    id: 'vagus',
+    title: 'O Nervo Vago: O Freio Biológico',
+    subtitle: 'MECANISMOS DE AUTORREGULAÇÃO',
+    icon: Dna,
+    technicalTerms: ['TÔNUS VAGAL', 'SISTEMA PARASSIMPÁTICO', 'FREIO BIOLÓGICO'],
+    content: [
+      'O Nervo Vago é a via expressa de comunicação entre o cérebro e os órgãos internos.',
+      'Ele atua como o principal componente do SISTEMA PARASSIMPÁTICO, responsável pelo descanso e digestão.',
+      'Aumentar o TÔNUS VAGAL permite que você saia do modo de "luta ou fuga" instantaneamente.',
+      'A respiração guiada de 90s é a ferramenta mais rápida para ativar este FREIO BIOLÓGICO.',
+      'Domine o vago e você dominará a ansiedade de performance.'
+    ]
+  },
+  {
+    id: 'flow',
+    title: 'Mecânica do Fluxo: Pressão e Controle',
+    subtitle: 'DINÂMICA DE PERFORMANCE EXTREMA',
+    icon: Atom,
+    technicalTerms: ['ESTADO DE FLUXO', 'PRESSÃO INTRA-PÉLVICA', 'FOCO LASER'],
+    content: [
+      'O ESTADO DE FLUXO ocorre quando a consciência se funde com a ação.',
+      'No biohacking de elite, o controle da PRESSÃO INTRA-PÉLVICA é a chave para a resistência física.',
+      'Ao treinar o músculo PC, você cria uma barreira física contra reflexos involuntários.',
+      'O FOCO LASER é alcançado através da sincronia entre ritmo respiratório e contração muscular.',
+      'A performance não é sorte, é mecânica pura aplicada à biologia.'
+    ]
+  },
+  {
+    id: 'biochem',
+    title: 'Bioquímica do Sucesso: Dopamina vs. Performance',
+    subtitle: 'GESTÃO DE NEUROTRANSMISSORES',
+    icon: Zap,
+    technicalTerms: ['SISTEMA DE RECOMPENSA', 'PICO DOPAMINÉRGICO', 'HOMEOSTASE'],
+    content: [
+      'A dopamina é o combustível da motivação, mas o excesso gera ansiedade e perda de controle.',
+      'Um PICO DOPAMINÉRGICO descontrolado é o que causa a quebra do protocolo durante o ato.',
+      'Aprender a gerenciar o SISTEMA DE RECOMPENSA permite prolongar a experiência.',
+      'O objetivo é manter a HOMEOSTASE: um equilíbrio entre prazer e comando consciente.',
+      'O biohacker de elite usa a dopamina a seu favor, não se torna escravo dela.'
+    ]
+  }
+]
+
+export function IntelligenceModule() {
+  const [readStudies, setReadStudies] = useState<string[]>([])
+
+  useEffect(() => {
+    const saved = localStorage.getItem('ma-protocol-read-studies')
+    if (saved) {
+      setReadStudies(JSON.parse(saved))
+    }
+  }, [])
+
+  const markAsRead = (id: string) => {
+    const newRead = [...new Set([...readStudies, id])]
+    setReadStudies(newRead)
+    localStorage.setItem('ma-protocol-read-studies', JSON.stringify(newRead))
+  }
+
+  return (
+    <div className="protocol-view w-full animate-in fade-in zoom-in-95 duration-700">
+      <div className="flex flex-col gap-10 w-full max-w-md">
+        
+        <div className="flex flex-col gap-2 px-6">
+          <h2 className="text-protocol-purple text-[10px] font-bold tracking-[0.5em] uppercase glow-purple">
+            INTELLIGENCE HUB
+          </h2>
+          <p className="text-white/40 text-[7px] tracking-[0.3em] uppercase">
+            ESTUDOS DE BIOHACKING DE ELITE
+          </p>
+        </div>
+
+        <div className="flex flex-col gap-4 px-4">
+          {STUDIES.map((study) => {
+            const Icon = study.icon
+            const isRead = readStudies.includes(study.id)
+            
+            return (
+              <Dialog key={study.id}>
+                <DialogTrigger asChild>
+                  <button className={cn(
+                    "group relative flex items-center justify-between p-5 bg-white/5 border transition-all duration-500 hover:bg-white/10 overflow-hidden",
+                    isRead ? "border-protocol-green/40" : "border-white/10 hover:border-protocol-purple/50"
+                  )}>
+                    <div className="flex items-center gap-5">
+                      <div className={cn(
+                        "p-3 rounded-full transition-all duration-500",
+                        isRead ? "bg-protocol-green/10 text-protocol-green" : "bg-protocol-purple/10 text-protocol-purple"
+                      )}>
+                        <Icon size={18} />
+                      </div>
+                      <div className="flex flex-col items-start text-left gap-1">
+                        <span className="text-[10px] font-bold text-white group-hover:text-protocol-purple transition-colors duration-300">
+                          {study.title}
+                        </span>
+                        <span className="text-[7px] tracking-[0.2em] text-white/30 uppercase">
+                          {study.subtitle}
+                        </span>
+                      </div>
+                    </div>
+                    
+                    <div className="flex items-center gap-2">
+                      {isRead && (
+                        <CheckCircle2 size={12} className="text-protocol-green animate-in zoom-in" />
+                      )}
+                      <ChevronRight size={14} className="text-white/20 group-hover:text-protocol-purple transition-all group-hover:translate-x-1" />
+                    </div>
+
+                    {/* Subtle status indicator */}
+                    <div className={cn(
+                      "absolute bottom-0 left-0 h-[1px] transition-all duration-700",
+                      isRead ? "bg-protocol-green w-full" : "bg-protocol-purple w-0 group-hover:w-full"
+                    )} />
+                  </button>
+                </DialogTrigger>
+                
+                <DialogContent className="bg-black border-protocol-purple/30 text-white max-w-[100vw] h-[100dvh] rounded-none p-0 flex flex-col">
+                  <DialogHeader className="p-6 border-b border-white/5 bg-black/50 backdrop-blur-xl">
+                    <div className="flex items-center gap-3 mb-2">
+                      <div className="p-2 bg-protocol-purple/10 rounded-full text-protocol-purple">
+                        <Icon size={14} />
+                      </div>
+                      <span className="text-protocol-purple text-[8px] font-bold tracking-[0.4em] uppercase">MÓDULO DE INTELIGÊNCIA</span>
+                    </div>
+                    <DialogTitle className="text-white text-lg font-bold leading-tight tracking-tight uppercase">
+                      {study.title}
+                    </DialogTitle>
+                  </DialogHeader>
+                  
+                  <ScrollArea className="flex-1 p-6">
+                    <div className="space-y-8 pb-32">
+                      <div className="space-y-6">
+                        {study.content.map((paragraph, idx) => (
+                          <div key={idx} className="flex gap-4 items-start animate-in slide-in-from-left-4 duration-500" style={{ animationDelay: `${idx * 100}ms` }}>
+                            <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-protocol-purple/50 flex-shrink-0" />
+                            <p className="text-white/70 text-sm leading-relaxed tracking-wide">
+                              {paragraph.split(' ').map((word, wIdx) => {
+                                const upperWord = word.toUpperCase().replace(/[,.:]/g, '')
+                                if (study.technicalTerms.some(term => term.includes(upperWord))) {
+                                  return <span key={wIdx} className="text-protocol-purple font-bold glow-purple">{word} </span>
+                                }
+                                return word + ' '
+                              })}
+                            </p>
+                          </div>
+                        ))}
+                      </div>
+
+                      <div className="p-4 bg-protocol-purple/5 border-l-2 border-protocol-purple animate-in fade-in duration-1000">
+                        <p className="text-[9px] text-protocol-purple font-bold tracking-[0.2em] uppercase mb-1">Nota do Biohacker</p>
+                        <p className="text-[11px] text-white/50 italic">Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais.</p>
+                      </div>
+                    </div>
+                  </ScrollArea>
+
+                  <div className="fixed bottom-0 left-0 w-full p-6 bg-black/80 backdrop-blur-xl border-t border-white/5">
+                    <button
+                      onClick={() => markAsRead(study.id)}
+                      className={cn(
+                        "w-full py-5 text-[10px] font-bold tracking-[0.4em] uppercase transition-all duration-500 flex items-center justify-center gap-3",
+                        isRead 
+                          ? "bg-protocol-green/10 text-protocol-green border border-protocol-green/30" 
+                          : "bg-protocol-purple/10 text-protocol-purple border border-protocol-purple hover:bg-protocol-purple hover:text-black"
+                      )}
+                    >
+                      {isRead ? (
+                        <>
+                          <CheckCircle2 size={14} />
+                          CONTEÚDO ABSORVIDO
+                        </>
+                      ) : (
+                        <>
+                          <BookOpen size={14} />
+                          MARCAR COMO ESTUDADO
+                        </>
+                      )}
+                    </button>
+                  </div>
+                </DialogContent>
+              </Dialog>
+            )
+          })}
+        </div>
+
+        <div className="px-10 py-6 text-center space-y-4">
+          <div className="flex justify-center items-center gap-4">
+            <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-white/10" />
+            <Brain size={20} className="text-white/10" />
+            <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-white/10" />
+          </div>
+          <p className="text-[8px] text-white/20 uppercase tracking-[0.3em] leading-relaxed">
+            O CONHECIMENTO É O PRIMEIRO PASSO PARA O DOMÍNIO DA BIOLOGIA HUMANA.
+          </p>
+        </div>
+      </div>
+    </div>
+  )
+}
