@@ -1,7 +1,7 @@
-
 import type {Metadata} from 'next';
 import './globals.css';
 import { PwaRegister } from '@/components/protocol/PwaRegister';
+import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'Protocolo 90',
@@ -34,6 +34,7 @@ export default function RootLayout({
       <body className="font-mono antialiased bg-black text-white selection:bg-[#4DCEFF] selection:text-black">
         <PwaRegister />
         {children}
+        <Toaster />
       </body>
     </html>
   );

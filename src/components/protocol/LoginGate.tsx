@@ -1,4 +1,3 @@
-
 "use client"
 
 import React, { useState, useEffect } from 'react'
@@ -6,6 +5,7 @@ import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Download } from 'lucide-react'
+import { useToast } from '@/hooks/use-toast'
 
 interface LoginGateProps {
   onLogin: () => void
@@ -16,6 +16,7 @@ export function LoginGate({ onLogin }: LoginGateProps) {
   const [password, setPassword] = useState('')
   const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
   const [showInstallBtn, setShowInstallBtn] = useState(false)
+  const { toast } = useToast()
 
   useEffect(() => {
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -42,8 +43,16 @@ export function LoginGate({ onLogin }: LoginGateProps) {
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
-    if (email && password) {
+    // Validation with requested credentials
+    if (email === 'usuario3470@protocolo.com' && password === 'modoativo1777') {
       onLogin()
+    } else {
+      toast({
+        variant: "destructive",
+        title: "ACESSO NEGADO",
+        description: "IDENTIFICAÇÃO OU CÓDIGO INVÁLIDO.",
+        className: "bg-black border-red-500 text-red-500 font-mono uppercase text-[10px] tracking-widest",
+      })
     }
   }
 
@@ -77,7 +86,7 @@ export function LoginGate({ onLogin }: LoginGateProps) {
               <Input 
                 id="email" 
                 type="email" 
-                placeholder="USUARIO@PROTOCOLO.NET" 
+                placeholder="USUARIO@PROTOCOLO.COM" 
                 className="input-minimal"
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
