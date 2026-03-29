@@ -1,7 +1,7 @@
 "use client"
 
 import React, { useState, useEffect } from 'react'
-import { Brain, Dna, Atom, Zap, CheckCircle2, ChevronRight, BookOpen, Settings } from 'lucide-react'
+import { Brain, Zap, CheckCircle2, ChevronRight, BookOpen, Atom, Trophy } from 'lucide-react'
 import {
   Dialog,
   DialogContent,
@@ -11,6 +11,7 @@ import {
 } from "@/components/ui/dialog"
 import { ScrollArea } from '@/components/ui/scroll-area'
 import { cn } from '@/lib/utils'
+import { useToast } from '@/hooks/use-toast'
 
 interface Study {
   id: string
@@ -44,7 +45,7 @@ const STUDIES: Study[] = [
     id: 'flow',
     title: 'Mecânica do Fluxo: A Válvula de Retenção',
     subtitle: 'ENGENHARIA HIDRÁULICA DO CONTROLE',
-    icon: Settings,
+    icon: Atom,
     buttonText: 'DOMINAR TÉCNICA',
     technicalTerms: ['VÁLVULA', 'RETENÇÃO', 'PRESSÃO', 'MÚSCULO PC', 'VALSALVA', 'HIDRÁULICA', 'ERRO COMUM'],
     content: [
@@ -62,16 +63,20 @@ const STUDIES: Study[] = [
   {
     id: 'biochem',
     title: 'Bioquímica do Sucesso: Dopamina vs. Performance',
-    subtitle: 'GESTÃO DE NEUROTRANSMISSORES',
+    subtitle: 'O JOGO DA RECOMPENSA QUÍMICA',
     icon: Zap,
-    buttonText: 'DOMINAR BIOQUÍMICA',
-    technicalTerms: ['SISTEMA DE RECOMPENSA', 'PICO DOPAMINÉRGICO', 'HOMEOSTASE'],
+    buttonText: 'DOMINAR SISTEMA',
+    technicalTerms: ['DOPAMINA', 'PICO DOPAMINÉRGICO', 'HOMEOSTASE', 'COMANDO CONSCIENTE', 'CÓRTEX PRÉ-FRONTAL', 'MÚSCULO PC', 'MICRO-RESETS'],
     content: [
-      'A dopamina é o combustível da motivação, mas o excesso gera ansiedade e perda de controle.',
-      'Um PICO DOPAMINÉRGICO descontrolado é o que causa a quebra do protocolo durante o ato.',
-      'Aprender a gerenciar o SISTEMA DE RECOMPENSA permite prolongar a experiência.',
-      'O objetivo é manter a HOMEOSTASE: um equilíbrio entre prazer e comando consciente.',
-      'O biohacker de elite usa a dopamina a seu favor, não se torna escravo dela.'
+      'A DOPAMINA é o neurotransmissor da antecipação e do prazer. Sem ela, não há desejo. Mas, em excesso, ela se torna o seu maior inimigo.',
+      'O PICO DOPAMINÉRGICO descontrolado é o que causa o "curto-circuito" biológico e a perda de comando total do sistema.',
+      'O MECANISMO DO ATROPELO: O cérebro busca a recompensa rápida, gerando uma pressa química que ignora o controle físico.',
+      'ANSIEDADE DOPAMINÉRGICA: Quando a dopamina sobe rápido demais, ela "frita" os circuitos de paciência do CÓRTEX PRÉ-FRONTAL.',
+      'A QUEBRA DO PROTOCOLO: Sob um PICO, o corpo ignora o freio MÚSCULO PC e acelera o motor até o limite.',
+      'A ESTRATÉGIA: HOMEOSTASE. O objetivo do biohacker não é eliminar a dopamina, mas manter o COMANDO CONSCIENTE.',
+      'GERENCIAMENTO DE RECOMPENSA: Aprender a apreciar o "trajeto" e não apenas o "destino" final.',
+      'PAUSAS DE MICRO-RESETS: Use pequenas ancoragens de respiração para "limpar" o excesso de dopamina e baixar a pressão química.',
+      'O BIOHACKER DE ELITE: Ele usa a dopamina a seu favor para manter a motivação e o foco, mas nunca se torna escravo dela.'
     ]
   }
 ]
@@ -79,6 +84,7 @@ const STUDIES: Study[] = [
 export function IntelligenceModule() {
   const [readStudies, setReadStudies] = useState<string[]>([])
   const [openStudyId, setOpenStudyId] = useState<string | null>(null)
+  const { toast } = useToast()
 
   useEffect(() => {
     const saved = localStorage.getItem('ma-protocol-read-studies')
@@ -88,10 +94,21 @@ export function IntelligenceModule() {
   }, [])
 
   const markAsRead = (id: string) => {
+    const isFirstTimeRead = !readStudies.includes(id)
     const newRead = [...new Set([...readStudies, id])]
     setReadStudies(newRead)
     localStorage.setItem('ma-protocol-read-studies', JSON.stringify(newRead))
-    setOpenStudyId(null) // Close dialog on mark as read
+    setOpenStudyId(null)
+
+    if (isFirstTimeRead && newRead.length === STUDIES.length) {
+      setTimeout(() => {
+        toast({
+          title: "HUB DE INTELIGÊNCIA CONCLUÍDO",
+          description: "VOCÊ AGORA TEM AS FERRAMENTAS DE UM ELITE.",
+          className: "bg-black border-protocol-green text-protocol-green font-mono tracking-widest uppercase text-[10px]",
+        })
+      }, 500)
+    }
   }
 
   return (
@@ -143,7 +160,6 @@ export function IntelligenceModule() {
                       <ChevronRight size={14} className="text-white/20 group-hover:text-protocol-purple transition-all group-hover:translate-x-1" />
                     </div>
 
-                    {/* Subtle status indicator */}
                     <div className={cn(
                       "absolute bottom-0 left-0 h-[1px] transition-all duration-700",
                       isRead ? "bg-protocol-green w-full" : "bg-protocol-purple w-0 group-hover:w-full"
@@ -196,7 +212,7 @@ export function IntelligenceModule() {
                             ? "Controle não é força bruta, é precisão hidráulica. Aprenda a isolar o freio e você dominará o motor."
                             : study.id === 'amygdala' 
                               ? "Regra de Ouro: Se você não controla sua respiração, você não controla seu corpo. Se não controla seu corpo, você perde o poder." 
-                              : "Este conhecimento deve ser aplicado durante o Protocolo 90 para maximizar os resultados neurais."}
+                              : "Quem tem pressa pela recompensa, entrega o controle. Quem domina a química, domina o tempo."}
                         </p>
                       </div>
                     </div>
@@ -234,11 +250,20 @@ export function IntelligenceModule() {
         <div className="px-10 py-6 text-center space-y-4">
           <div className="flex justify-center items-center gap-4">
             <div className="h-[1px] flex-1 bg-gradient-to-r from-transparent to-white/10" />
-            <Brain size={20} className="text-white/10" />
+            {readStudies.length === STUDIES.length ? (
+              <Trophy size={20} className="text-protocol-green animate-bounce" />
+            ) : (
+              <Brain size={20} className="text-white/10" />
+            )}
             <div className="h-[1px] flex-1 bg-gradient-to-l from-transparent to-white/10" />
           </div>
-          <p className="text-[8px] text-white/20 uppercase tracking-[0.3em] leading-relaxed">
-            O CONHECIMENTO É O PRIMEIRO PASSO PARA O DOMÍNIO DA BIOLOGIA HUMANA.
+          <p className={cn(
+            "text-[8px] uppercase tracking-[0.3em] leading-relaxed transition-colors duration-1000",
+            readStudies.length === STUDIES.length ? "text-protocol-green font-bold" : "text-white/20"
+          )}>
+            {readStudies.length === STUDIES.length 
+              ? "HUB DE INTELIGÊNCIA CONCLUÍDO. VOCÊ AGORA TEM AS FERRAMENTAS DE UM ELITE."
+              : "O CONHECIMENTO É O PRIMEIRO PASSO PARA O DOMÍNIO DA BIOLOGIA HUMANA."}
           </p>
         </div>
       </div>
