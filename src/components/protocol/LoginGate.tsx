@@ -1,9 +1,11 @@
+
 "use client"
 
-import React, { useState } from 'react'
+import React, { useState, useEffect } from 'react'
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
+import { Download } from 'lucide-react'
 
 interface LoginGateProps {
   onLogin: () => void
@@ -12,6 +14,31 @@ interface LoginGateProps {
 export function LoginGate({ onLogin }: LoginGateProps) {
   const [email, setEmail] = useState('')
   const [password, setPassword] = useState('')
+  const [deferredPrompt, setDeferredPrompt] = useState<any>(null)
+  const [showInstallBtn, setShowInstallBtn] = useState(false)
+
+  useEffect(() => {
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallBtn(true);
+    });
+
+    window.addEventListener('appinstalled', () => {
+      setShowInstallBtn(false);
+      setDeferredPrompt(null);
+    });
+  }, []);
+
+  const handleInstallClick = async () => {
+    if (!deferredPrompt) return;
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+    if (outcome === 'accepted') {
+      setShowInstallBtn(false);
+    }
+    setDeferredPrompt(null);
+  };
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault()
@@ -71,13 +98,26 @@ export function LoginGate({ onLogin }: LoginGateProps) {
             </div>
           </div>
 
-          <Button 
-            type="submit" 
-            variant="outline"
-            className="w-full border-white/10 hover:border-protocol-blue hover:text-protocol-blue transition-all py-7 text-[10px] tracking-[0.4em] font-bold animate-pulse-subtle bg-transparent"
-          >
-            INICIAR SEQUÊNCIA
-          </Button>
+          <div className="space-y-4">
+            <Button 
+              type="submit" 
+              variant="outline"
+              className="w-full border-white/10 hover:border-protocol-blue hover:text-protocol-blue transition-all py-7 text-[10px] tracking-[0.4em] font-bold animate-pulse-subtle bg-transparent"
+            >
+              INICIAR SEQUÊNCIA
+            </Button>
+
+            {showInstallBtn && (
+              <button 
+                type="button"
+                onClick={handleInstallClick}
+                className="w-full flex items-center justify-center gap-2 text-[8px] tracking-[0.3em] text-white/40 hover:text-white transition-colors uppercase py-2"
+              >
+                <Download size={10} />
+                Instalar App no Celular
+              </button>
+            )}
+          </div>
         </form>
 
         <div className="flex justify-center pt-8">
