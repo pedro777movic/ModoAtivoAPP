@@ -10,44 +10,50 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['Space Grotesk', 'sans-serif'],
+        headline: ['Space Grotesk', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
-        background: 'hsl(var(--background))',
-        foreground: 'hsl(var(--foreground))',
+        background: '#000000',
+        foreground: '#FFFFFF',
+        protocol: {
+          blue: '#4DCEFF',
+          purple: '#C766FF',
+          green: '#33CC33',
+          neon: '#1AE8C6',
+        },
         card: {
-          DEFAULT: 'hsl(var(--card))',
-          foreground: 'hsl(var(--card-foreground))',
+          DEFAULT: '#0A0A0A',
+          foreground: '#FFFFFF',
         },
         popover: {
-          DEFAULT: 'hsl(var(--popover))',
-          foreground: 'hsl(var(--popover-foreground))',
+          DEFAULT: '#000000',
+          foreground: '#FFFFFF',
         },
         primary: {
-          DEFAULT: 'hsl(var(--primary))',
-          foreground: 'hsl(var(--primary-foreground))',
+          DEFAULT: '#4DCEFF',
+          foreground: '#000000',
         },
         secondary: {
-          DEFAULT: 'hsl(var(--secondary))',
-          foreground: 'hsl(var(--secondary-foreground))',
+          DEFAULT: '#111111',
+          foreground: '#FFFFFF',
         },
         muted: {
-          DEFAULT: 'hsl(var(--muted))',
-          foreground: 'hsl(var(--muted-foreground))',
+          DEFAULT: '#1A1A1A',
+          foreground: '#A1A1AA',
         },
         accent: {
-          DEFAULT: 'hsl(var(--accent))',
-          foreground: 'hsl(var(--accent-foreground))',
+          DEFAULT: '#1AE8C6',
+          foreground: '#000000',
         },
         destructive: {
           DEFAULT: 'hsl(var(--destructive))',
           foreground: 'hsl(var(--destructive-foreground))',
         },
-        border: 'hsl(var(--border))',
-        input: 'hsl(var(--input))',
-        ring: 'hsl(var(--ring))',
+        border: '#222222',
+        input: '#111111',
+        ring: '#4DCEFF',
         chart: {
           '1': 'hsl(var(--chart-1))',
           '2': 'hsl(var(--chart-2))',
@@ -88,10 +94,20 @@ export default {
             height: '0',
           },
         },
+        'pulse-neon': {
+          '0%, 100%': { opacity: '1', boxShadow: '0 0 20px rgba(77, 206, 255, 0.5)' },
+          '50%': { opacity: '0.8', boxShadow: '0 0 40px rgba(77, 206, 255, 0.8)' },
+        },
+        'glow-green': {
+          '0%, 100%': { boxShadow: '0 0 15px rgba(26, 232, 198, 0.3)' },
+          '50%': { boxShadow: '0 0 30px rgba(26, 232, 198, 0.6)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'pulse-neon': 'pulse-neon 3s infinite ease-in-out',
+        'glow-green': 'glow-green 2s infinite ease-in-out',
       },
     },
   },
