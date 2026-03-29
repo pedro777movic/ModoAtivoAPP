@@ -23,10 +23,8 @@ export function TrainingModule() {
   const triggerVibration = useCallback((type: 'contract' | 'relax' | 'stop') => {
     if (typeof navigator !== 'undefined' && navigator.vibrate) {
       if (type === 'contract') {
-        // Vibração contínua para contração (simulada por um pulso longo)
         navigator.vibrate(5000)
       } else if (type === 'relax') {
-        // Interrompe a vibração
         navigator.vibrate(0)
       } else {
         navigator.vibrate(0)
@@ -86,7 +84,6 @@ export function TrainingModule() {
     <div className="protocol-view w-full animate-in fade-in zoom-in-95 duration-700">
       <div className="flex flex-col items-center gap-10 text-center w-full max-w-md">
         
-        {/* Header with Info Button */}
         <div className="w-full flex justify-between items-center px-6">
           <div className="text-left">
             <h2 className="text-protocol-blue text-[10px] font-bold tracking-[0.5em] uppercase glow-blue">
@@ -106,29 +103,28 @@ export function TrainingModule() {
             <DialogContent className="bg-black border-protocol-blue/30 text-white max-w-[90vw] sm:max-w-md rounded-none">
               <DialogHeader>
                 <DialogTitle className="text-protocol-blue tracking-[0.2em] font-bold uppercase text-sm mb-4">A CIÊNCIA DO CONTROLE</DialogTitle>
-                <DialogDescription className="text-white/70 text-xs leading-relaxed space-y-4">
-                  <p>
-                    O músculo <span className="text-protocol-blue font-bold">PC (Pubococcígeo)</span> funciona como o verdadeiro freio biológico do seu corpo.
-                  </p>
-                  <p>
-                    Treiná-lo permite dominar o reflexo de ejaculação e aumentar a pressão sanguínea local para performance e rigidez máxima.
-                  </p>
-                  <p className="bg-white/5 p-3 border-l-2 border-protocol-blue italic">
-                    Dica: Imagine que você está tentando interromper o fluxo de urina. Não prenda a respiração nem contraia o abdômen.
-                  </p>
+                <DialogDescription asChild>
+                  <div className="text-white/70 text-xs leading-relaxed space-y-4">
+                    <p>
+                      O músculo <span className="text-protocol-blue font-bold">PC (Pubococcígeo)</span> funciona como o verdadeiro freio biológico do seu corpo.
+                    </p>
+                    <p>
+                      Treiná-lo permite dominar o reflexo de ejaculação e aumentar a pressão sanguínea local para performance e rigidez máxima.
+                    </p>
+                    <div className="bg-white/5 p-3 border-l-2 border-protocol-blue italic">
+                      Dica: Imagine que você está tentando interromper o fluxo de urina. Não prenda a respiração nem contraia o abdômen.
+                    </div>
+                  </div>
                 </DialogDescription>
               </DialogHeader>
             </DialogContent>
           </Dialog>
         </div>
 
-        {/* Training Pacer */}
         <div className="relative flex items-center justify-center w-64 h-64">
-          {/* Animated Background Rings */}
           <div className="absolute inset-0 border border-white/5 rounded-full" />
           <div className={`absolute inset-4 border border-dashed border-white/10 rounded-full ${isActive ? 'animate-[spin_20s_linear_infinite]' : ''}`} />
           
-          {/* Main Visual Circle */}
           <div 
             className={`absolute inset-0 border-2 rounded-full transition-all duration-1000 ${
               isActive 
@@ -157,7 +153,6 @@ export function TrainingModule() {
           </div>
         </div>
 
-        {/* Dynamic Instructions */}
         <div className="min-h-[3rem] flex items-center justify-center px-8">
           {completed ? (
             <p className="text-protocol-green text-[10px] font-bold tracking-[0.4em] uppercase">
@@ -178,7 +173,6 @@ export function TrainingModule() {
           )}
         </div>
 
-        {/* Progress Stats */}
         <div className="grid grid-cols-2 gap-8 w-full px-10">
           <div className="flex flex-col items-center gap-1">
             <span className="text-white/20 text-[8px] tracking-[0.2em] uppercase font-bold text-center">Progresso</span>
@@ -198,7 +192,6 @@ export function TrainingModule() {
           </div>
         </div>
 
-        {/* Action Button */}
         <button 
           onClick={toggleTraining}
           className={`group relative w-full py-6 border transition-all duration-500 overflow-hidden flex items-center justify-center gap-3 ${
@@ -226,7 +219,6 @@ export function TrainingModule() {
 
       </div>
 
-      {/* Atmospheric Background Element */}
       <div className="fixed inset-0 pointer-events-none z-[-1] opacity-5">
         <div className="absolute inset-0 bg-[radial-gradient(circle_at_center,rgba(77,206,255,0.1)_0%,transparent_70%)]" />
       </div>
